@@ -1,0 +1,32 @@
+﻿@model EmployeeManagerApp.Models.Equipment
+
+@{
+    ViewData["Title"] = "Delete Equipment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-danger shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-2">Delete equipment</h1>
+                <p class="text-danger">Delete this item? This cannot be undone.</p>
+
+                <dl class="row">
+                    <dt class="col-sm-4">Item Name</dt>
+                    <dd class="col-sm-8">@Model.ItemName</dd>
+
+                    <dt class="col-sm-4">Category</dt>
+                    <dd class="col-sm-8">@Model.Category</dd>
+
+                    <dt class="col-sm-4">Price</dt>
+                    <dd class="col-sm-8">@Model.Price.ToString("N2")</dd>
+                </dl>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    <button type="submit" class="btn btn-danger">Delete equipment</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
